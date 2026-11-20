@@ -4,19 +4,21 @@
     <!-- Enter in any filter runs Search (a dropdown pick lands before keyup). -->
     <div class="ui-shared-grid__filter-inputs" (keyup.enter)="onSearch()">
       <ng-content select="ui-shared-text-input, ui-shared-select, ui-shared-multi-select, ui-shared-date-input, ui-shared-segmented"></ng-content>
-      @if (hasAdvanced()) {
-        <!-- Enter on the toggle opens it; it must not also run Search. -->
-        <button mat-button type="button" class="ui-shared-grid__advanced-toggle"
-                [class.ui-shared-grid__advanced-toggle--open]="advancedOpen()"
-                [attr.aria-expanded]="advancedOpen()"
-                (click)="toggleAdvanced()" (keyup.enter)="$event.stopPropagation()">
-          <mat-icon>tune</mat-icon>
-          <span>{{ 'core.grid.filter.advanced' | uiTranslate }}</span>
-          @if (advancedApplied(); as n) { <span class="ui-shared-grid__advanced-count">{{ n }}</span> }
-          <mat-icon iconPositionEnd class="ui-shared-grid__advanced-chevron">expand_more</mat-icon>
-        </button>
-      }
     </div>
+    @if (hasAdvanced()) {
+      <!-- The toggle always starts its own line, under the basic filters. -->
+      <span class="ui-shared-grid__filter-break ui-shared-grid__filter-break--plain" aria-hidden="true"></span>
+      <!-- Enter on the toggle opens it; it must not also run Search. -->
+      <button mat-button type="button" class="ui-shared-grid__advanced-toggle"
+              [class.ui-shared-grid__advanced-toggle--open]="advancedOpen()"
+              [attr.aria-expanded]="advancedOpen()"
+              (click)="toggleAdvanced()" (keyup.enter)="$event.stopPropagation()">
+        <mat-icon>tune</mat-icon>
+        <span>{{ 'core.grid.filter.advanced' | uiTranslate }}</span>
+        @if (advancedApplied(); as n) { <span class="ui-shared-grid__advanced-count">{{ n }}</span> }
+        <mat-icon iconPositionEnd class="ui-shared-grid__advanced-chevron">expand_more</mat-icon>
+      </button>
+    }
     <!-- Closed = not rendered, but the filters live on: an applied one keeps filtering (the toggle counts them). -->
     @if (advancedOpen()) {
       <span class="ui-shared-grid__filter-break" aria-hidden="true"></span>
@@ -196,11 +198,13 @@
             }
             @if (selectable()) {
               <td class="ui-shared-grid__td ui-shared-grid__td--check" (click)="$event.stopPropagation()">
-                <mat-checkbox
-                    [checked]="isSelected(row)"
-                    [disabled]="!isSelectable(row)"
-                    (change)="toggleRow(row, $event.checked)">
-                </mat-checkbox>
+                <!-- A row that cannot be selected has no checkbox at all (not a disabled one): the cell stays, so the columns line up. -->
+                @if (isSelectable(row)) {
+                  <mat-checkbox
+                      [checked]="isSelected(row)"
+                      (change)="toggleRow(row, $event.checked)">
+                  </mat-checkbox>
+                }
               </td>
             }
             @for (col of visibleColumns(); track col.key()) {

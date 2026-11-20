@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, NgZone, effect, inject, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, effect, inject, input, output, viewChild } from '@angular/core';
 import { Observable } from 'rxjs';
 import { FullCalendarComponent, FullCalendarModule } from '@fullcalendar/angular';
 import { CalendarOptions, EventContentArg } from '@fullcalendar/core';
@@ -101,6 +101,30 @@ export class UiSharedCalendarComponent<T = unknown> {
 
   /** FullCalendar sizes against a visible container - call when the host becomes visible again. */
   resize(): void { this.calendar()?.getApi()?.updateSize(); }
+
+  /**
+   * FullCalendar sizes its day grid once, from the width it finds, and re-measures only on a WINDOW
+   * resize. When the box changes width without one (the side menu collapsing, fonts or a scrollbar
+   * settling after the first render) the body kept its old width and stopped short of the header.
+   * Following the host's own size keeps the grid full width.
+   */
+  private readonly followSize = (() => {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (typeof ResizeObserver === 'undefined') return;
+      let width = 0;
+      const observer = new ResizeObserver(entries => {
+        const next = Math.round(entries[0]?.contentRect.width ?? 0);
+        if (!next || next === width) return;
+        width = next;
+        this.zone.runOutsideAngular(() => this.resize());
+      });
+      observer.observe(host.nativeElement);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+    return true;
+  })();
 
   /** FullCalendar builds event bodies as raw DOM outside Angular: the hover buttons hop back into the zone. */
   private render(arg: EventContentArg): { domNodes: HTMLElement[] } {

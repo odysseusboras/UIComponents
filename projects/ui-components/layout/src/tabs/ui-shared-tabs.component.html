@@ -2,7 +2,7 @@
 @if (routed()) {
   <nav mat-tab-nav-bar class="ui-shared-tabs ui-shared-tabs--routed" [tabPanel]="panel" mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms">
     @for (tab of tabs(); track tab) {
-      <a mat-tab-link [routerLink]="tab.link()" routerLinkActive #rla="routerLinkActive" [active]="rla.isActive">
+      <a mat-tab-link [routerLink]="tab.link()" routerLinkActive #rla="routerLinkActive" [active]="rla.isActive" [disabled]="tab.disabled()">
         {{ tab.labelKey() ? (tab.labelKey() | uiTranslate) : tab.label() }}
       </a>
     }
@@ -13,7 +13,7 @@
                [dynamicHeight]="false" [preserveContent]="false"
                [selectedIndex]="selected()" (selectedIndexChange)="selectedChange.emit($event)">
   @for (tab of tabs(); track tab) {
-    <mat-tab [label]="tab.labelKey() ? (tab.labelKey() | uiTranslate) : tab.label()">
+    <mat-tab [label]="tab.labelKey() ? (tab.labelKey() | uiTranslate) : tab.label()" [disabled]="tab.disabled()">
       <ng-template matTabContent><ng-container *ngTemplateOutlet="tab.content()" /></ng-template>
     </mat-tab>
   }

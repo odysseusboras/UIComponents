@@ -38,10 +38,18 @@
   </div>
 
   <div class="ui-shared-pager__meta">
-    <ui-shared-select class="ui-shared-pager__size"
-                      labelKey="pager.pageSize"
-                      [control]="sizeControl"
-                      [options]="sizeOptions()" />
+    <!-- The words sit before the box, not as a floating label: a compact field cuts a floated label
+         and pushes the value off centre. A small Material select, no hint row. -->
+    <label class="ui-shared-pager__size-label">
+      <span>{{ 'pager.pageSize' | uiTranslate }}</span>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ui-shared-pager__size">
+        <mat-select [formControl]="sizeControl" [attr.aria-label]="'pager.pageSize' | uiTranslate">
+          @for (o of sizeOptions(); track o.value) {
+            <mat-option [value]="o.value">{{ o.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </label>
 
     <span class="ui-shared-pager__summary">
       {{ from() }}–{{ to() }}

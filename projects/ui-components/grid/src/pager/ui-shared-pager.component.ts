@@ -2,10 +2,11 @@ import { Component, DestroyRef, computed, effect, inject, input, output } from '
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SelectOption, UiTranslatePipe } from '@borassoft/ui-components';
-import { UiSharedSelectComponent } from '@borassoft/ui-components/inputs';
 
 /**
  * Kendo-style pager: first / prev / page numbers (with ellipsis) / next /
@@ -23,7 +24,7 @@ import { UiSharedSelectComponent } from '@borassoft/ui-components/inputs';
   standalone: true,
   imports: [
     CommonModule,
-    MatButtonModule, MatIconModule, UiSharedSelectComponent,
+    MatButtonModule, MatIconModule, MatFormFieldModule, MatSelectModule, ReactiveFormsModule,
     UiTranslatePipe,
   ],
   templateUrl: './ui-shared-pager.component.html',
@@ -84,7 +85,7 @@ export class UiSharedPagerComponent {
     if (clamped !== this.page()) this.pageChange.emit(clamped);
   }
 
-  /** The page-size dropdown is the shared select, so it matches every other dropdown. */
+  /** The page-size select: a compact Material select, with its words as text before it (no floating label). */
   protected sizeControl = new FormControl<number | null>(null);
   protected sizeOptions = computed<SelectOption<number>[]>(() =>
     this.pageSizeOptions().map(n => ({ value: n, label: String(n) })));

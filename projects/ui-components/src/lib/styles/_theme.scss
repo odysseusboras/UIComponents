@@ -411,6 +411,17 @@ ui-shared-confirm-dialog [mat-dialog-actions] button { min-width: 5.5rem; }
   transition: opacity var(--ui-motion);
 }
 .ui-shared-grid__wrap--loading { opacity: 0.55; }
+// A code in running text or a grid cell (a template key, an AADE code) reads in the app's own font:
+// the browser default for <code> is a serif monospace (Courier) that looks broken next to the UI text.
+code, kbd, samp { font-family: inherit; font-size: inherit; }
+
+// A read-only (disabled) field asks nothing of the user: no required asterisk on its label.
+.mat-mdc-form-field.mat-form-field-disabled .mat-mdc-form-field-required-marker { display: none; }
+// MDC turns off pointer events on a disabled field, so the "i" at its end never got a hover and its
+// explanation never showed. The icons at the ends stay hoverable; the field itself stays inert.
+.mat-mdc-form-field.mat-form-field-disabled .mat-mdc-form-field-icon-suffix,
+.mat-mdc-form-field.mat-form-field-disabled .mat-mdc-form-field-icon-prefix { pointer-events: auto; }
+
 .ui-shared-grid { font-size: var(--ui-font-size); }
 .ui-shared-grid__th {
   padding: var(--ui-cell-pad-y) var(--ui-cell-pad-x);
@@ -470,6 +481,7 @@ ui-shared-confirm-dialog [mat-dialog-actions] button { min-width: 5.5rem; }
 .ui-shared-grid__advanced-toggle:hover, .ui-shared-grid__advanced-toggle--open { --mdc-text-button-label-text-color: var(--ui-accent); }
 .ui-shared-grid__advanced-count { margin-left: 0.4rem; }
 .ui-shared-grid__filter-break { margin: 0.25rem 0; border-top: var(--ui-hairline) solid var(--ui-line); }
+.ui-shared-grid__filter-break--plain { margin: 0; border-top: 0; }
 .ui-shared-grid__bulk-bar {
   gap: 1rem;
   margin-bottom: 0.85rem;
@@ -530,15 +542,11 @@ ui-shared-confirm-dialog [mat-dialog-actions] button { min-width: 5.5rem; }
 .ui-shared-pager .ui-shared-pager__page:hover { background: var(--ui-hover); color: var(--ui-text); }
 .ui-shared-pager .ui-shared-pager__page--current { background: var(--ui-accent-soft); color: var(--ui-accent); font-weight: 600; }
 .ui-shared-pager__ellipsis { width: 32px; height: 32px; color: var(--ui-text-faint); }
-// Compact page-size dropdown: no reserved hint row, shorter than a form field.
-// Wide enough for the floated label in Greek («Ανά σελίδα») as well as English.
-ui-shared-select.ui-shared-pager__size { width: 8.75rem; }
+// Page size: "Per page" as text, then a compact select with no floating label (Material's own
+// density tokens only, so the value and the arrow stay centred) and no hint row.
+.ui-shared-pager__size-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--ui-font-size-sm); color: var(--ui-text-muted); }
+.ui-shared-pager__size { width: 5.5rem; --mat-form-field-container-height: 36px; --mat-form-field-container-vertical-padding: 6px; }
 .ui-shared-pager__size .mat-mdc-form-field-subscript-wrapper { display: none; }
-.ui-shared-pager__size { --mat-form-field-container-height: 42px; --mat-form-field-container-vertical-padding: 9px; }
-.ui-shared-pager__size .mat-mdc-text-field-wrapper { height: 42px; padding-top: 0; }
-.ui-shared-pager__size .mat-mdc-form-field-infix { min-height: 42px; padding-top: 9px; padding-bottom: 9px; }
-// The arrow suffix eats into the value's box, so keep a little air on both sides.
-.ui-shared-pager__size .mat-mdc-form-field-icon-suffix { padding-right: 0.25rem; }
 .ui-shared-pager__summary { font-size: var(--ui-font-size-sm); color: var(--ui-text-muted); font-variant-numeric: tabular-nums; }
 .ui-shared-pager__of { margin: 0 0.25rem; color: var(--ui-text-faint); }
 
@@ -752,6 +760,14 @@ ui-shared-segmented .mat-button-toggle-checked { font-weight: 600; }
 .ui-shared-calendar .fc .fc-button { border-radius: var(--ui-radius-sm); font-weight: 500; letter-spacing: 0; text-transform: capitalize; box-shadow: none; }
 .ui-shared-calendar .fc .fc-button:focus { box-shadow: 0 0 0 3px var(--ui-accent-soft); }
 .ui-shared-calendar .fc .fc-scrollgrid { border-radius: var(--ui-radius); overflow: hidden; }
+// FullCalendar writes a pixel width on its day-grid tables from the width it measured at render; a box
+// that settles later (menu, fonts, scrollbar) left the body short of the header. With height: auto
+// there is no inner scrollbar to keep room for, so the tables simply take the full width.
+.ui-shared-calendar .fc .fc-scrollgrid,
+.ui-shared-calendar .fc .fc-scrollgrid table,
+.ui-shared-calendar .fc .fc-col-header,
+.ui-shared-calendar .fc .fc-daygrid-body,
+.ui-shared-calendar .fc .fc-scrollgrid-sync-table { width: 100% !important; }
 .ui-shared-calendar .fc .fc-col-header-cell-cushion {
   padding: 0.6rem 0.5rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ui-text-muted);
 }
@@ -822,7 +838,7 @@ ui-shared-segmented .mat-button-toggle-checked { font-weight: 600; }
   line-height: 1.15;
   color: var(--ui-text);
 }
-.ui-shared-page-header__lede { max-width: 78ch; margin: 0.5rem 0 0; font-size: 0.98rem; line-height: 1.6; color: var(--ui-text-muted); }
+.ui-shared-page-header__lede { margin: 0.5rem 0 0; font-size: 0.98rem; line-height: 1.6; color: var(--ui-text-muted); }
 .ui-shared-page-header__actions { gap: 0.5rem; align-self: end; }
 @media (max-width: 640px) {
   .ui-shared-page-header__actions { margin-top: 0.75rem; }

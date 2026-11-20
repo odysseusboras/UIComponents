@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, booleanAttribute, computed, inject, input, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { UI_TRANSLATE, UiTranslatePipe } from '@borassoft/ui-components';
@@ -26,6 +26,7 @@ export type UiHintTone = 'muted' | 'danger' | 'warning';
     '[class]': 'hostClass()',
     '[attr.aria-label]': 'iconOnly() ? resolved() : null',
     '(click)': 'onClick($event)',
+    '(mouseenter)': 'measure()',
   },
 })
 export class UiSharedHintComponent {
@@ -43,6 +44,36 @@ export class UiSharedHintComponent {
   protected clamped = computed(() => this.clamp() && this.tone() === 'muted');
   protected hostClass = computed(() =>
     `ui-shared-hint ui-shared-hint--${this.tone()}${this.iconOnly() ? ' ui-shared-hint--icon' : ''}${this.clamped() ? ' ui-shared-hint--clamp' : ''}`);
+
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /**
+   * The tooltip of a clamped hint: its whole text, read from the DOM so projected content
+   * (<ui-shared-hint>{{ 'key' | translate }}</ui-shared-hint>) works too, and only while the line is
+   * actually cut. Measured after the first render and on every resize (a drawer opening, a window
+   * narrowing), so it is ready BEFORE the pointer arrives: measuring on mouseenter alone set it too late,
+   * the tooltip had already decided it was disabled and the first hover showed nothing.
+   */
+  protected tip = signal('');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      this.measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(() => this.measure());
+      observer.observe(this.host.nativeElement);
+      const span = this.host.nativeElement.querySelector('.ui-shared-hint__text');
+      if (span) observer.observe(span);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  protected measure(): void {
+    if (!this.clamped()) { this.tip.set(''); return; }
+    const span = this.host.nativeElement.querySelector<HTMLElement>('.ui-shared-hint__text');
+    const cut = !!span && span.scrollWidth > span.clientWidth;
+    this.tip.set(cut ? (span!.textContent ?? '').trim() : '');
+  }
 
   /** Inside a checkbox / toggle label a click would flip the control: the icon is for reading only. */
   protected onClick(e: Event): void {
