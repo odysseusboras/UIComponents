@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { UiTranslatePipe } from '@borassoft/ui-components';
@@ -26,62 +27,10 @@ export interface WizardStep {
 @Component({
   selector: 'ui-shared-wizard',
   standalone: true,
-  imports: [RouterLink, MatIconModule, UiTranslatePipe, UiSharedButtonComponent],
+  imports: [NgTemplateOutlet, RouterLink, MatIconModule, UiTranslatePipe, UiSharedButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ol class="ui-shared-wizard__steps" [attr.aria-label]="'wizard.steps' | uiTranslate">
-      @for (s of steps(); track s.key; let i = $index) {
-        <li class="ui-shared-wizard__step"
-            [class.ui-shared-wizard__step--active]="i === activeIndex()"
-            [class.ui-shared-wizard__step--done]="done().includes(s.key)"
-            [attr.aria-current]="i === activeIndex() ? 'step' : null">
-          @if (s.link && (done().includes(s.key) || i < activeIndex())) {
-            <a class="ui-shared-wizard__step-inner" [routerLink]="s.link">
-              <span class="ui-shared-wizard__n"><mat-icon>check</mat-icon><span>{{ i + 1 }}</span></span>
-              <span class="ui-shared-wizard__label">{{ s.labelKey | uiTranslate }}</span>
-            </a>
-          } @else {
-            <span class="ui-shared-wizard__step-inner">
-              <span class="ui-shared-wizard__n"><mat-icon>check</mat-icon><span>{{ i + 1 }}</span></span>
-              <span class="ui-shared-wizard__label">{{ s.labelKey | uiTranslate }}</span>
-            </span>
-          }
-        </li>
-      }
-    </ol>
-
-    <div class="ui-shared-wizard__body"><ng-content /></div>
-
-    <div class="ui-shared-wizard__footer">
-      <div class="ui-shared-wizard__footer-start">
-        @if (activeIndex() > 0) {
-          <ui-shared-button icon="arrow_back" [labelKey]="backKey()" (click)="back.emit()" />
-        }
-      </div>
-      <div class="ui-shared-wizard__footer-end">
-        <ng-content select="[slot=actions]" />
-        @if (isLast()) {
-          <ui-shared-button variant="primary" icon="check" [labelKey]="finishKey()" [disabled]="!canFinish()" [loading]="busy()" (click)="finish.emit()" />
-        } @else {
-          <ui-shared-button variant="primary" iconEnd="arrow_forward" [labelKey]="nextKey()" [disabled]="!canNext()" (click)="next.emit()" />
-        }
-      </div>
-    </div>
-  `,
-  styles: `
-    :host { display: block; }
-    .ui-shared-wizard__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; counter-reset: step; }
-    .ui-shared-wizard__step { flex: 1 1 0; min-width: 0; display: flex; }
-    .ui-shared-wizard__step-inner { flex: 1; display: flex; align-items: center; gap: 0.6rem; min-width: 0; text-decoration: none; color: inherit; }
-    .ui-shared-wizard__n { flex: 0 0 auto; display: grid; place-items: center; }
-    .ui-shared-wizard__n > * { grid-area: 1 / 1; }
-    .ui-shared-wizard__n mat-icon { display: none; }
-    .ui-shared-wizard__step--done .ui-shared-wizard__n mat-icon { display: block; }
-    .ui-shared-wizard__step--done .ui-shared-wizard__n > span { display: none; }
-    .ui-shared-wizard__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ui-shared-wizard__footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .ui-shared-wizard__footer-end { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
-  `,
+  templateUrl: './ui-shared-wizard.component.html',
+  styleUrl: './ui-shared-wizard.component.scss',
 })
 export class UiSharedWizardComponent {
   steps = input.required<WizardStep[]>();

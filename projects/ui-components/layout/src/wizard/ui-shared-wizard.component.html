@@ -1,0 +1,41 @@
+<ol class="ui-shared-wizard__steps" [attr.aria-label]="'wizard.steps' | uiTranslate">
+  @for (s of steps(); track s.key; let i = $index) {
+    <li class="ui-shared-wizard__step"
+        [class.ui-shared-wizard__step--active]="i === activeIndex()"
+        [class.ui-shared-wizard__step--done]="done().includes(s.key)"
+        [attr.aria-current]="i === activeIndex() ? 'step' : null">
+      @if (s.link && (done().includes(s.key) || i < activeIndex())) {
+        <a class="ui-shared-wizard__step-inner" [routerLink]="s.link">
+          <ng-container *ngTemplateOutlet="head; context: { s, i }" />
+        </a>
+      } @else {
+        <span class="ui-shared-wizard__step-inner">
+          <ng-container *ngTemplateOutlet="head; context: { s, i }" />
+        </span>
+      }
+    </li>
+  }
+</ol>
+
+<ng-template #head let-s="s" let-i="i">
+  <span class="ui-shared-wizard__n"><mat-icon>check</mat-icon><span>{{ i + 1 }}</span></span>
+  <span class="ui-shared-wizard__label">{{ s.labelKey | uiTranslate }}</span>
+</ng-template>
+
+<div class="ui-shared-wizard__body"><ng-content /></div>
+
+<div class="ui-shared-wizard__footer">
+  <div class="ui-shared-wizard__footer-start">
+    @if (activeIndex() > 0) {
+      <ui-shared-button icon="arrow_back" [labelKey]="backKey()" (click)="back.emit()" />
+    }
+  </div>
+  <div class="ui-shared-wizard__footer-end">
+    <ng-content select="[slot=actions]" />
+    @if (isLast()) {
+      <ui-shared-button variant="primary" icon="check" [labelKey]="finishKey()" [disabled]="!canFinish()" [loading]="busy()" (click)="finish.emit()" />
+    } @else {
+      <ui-shared-button variant="primary" iconEnd="arrow_forward" [labelKey]="nextKey()" [disabled]="!canNext()" (click)="next.emit()" />
+    }
+  </div>
+</div>

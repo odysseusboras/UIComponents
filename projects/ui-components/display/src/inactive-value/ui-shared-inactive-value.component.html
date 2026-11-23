@@ -1,0 +1,6 @@
+@if (inactive()) {
+  <s class="ui-shared-inactive-value__label">{{ label() }}</s>
+  <span class="ui-shared-inactive-mark" [matTooltip]="'common.inactiveHint' | uiTranslate">{{ 'common.inactive' | uiTranslate }}</span>
+} @else {
+  <span class="ui-shared-inactive-value__label">{{ label() }}</span>
+}

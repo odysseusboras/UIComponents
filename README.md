@@ -2,6 +2,32 @@
 
 Shared Angular Material UI for Borassoft apps. Every component is prefixed `ui-shared-` (selectors) / `UiShared` (classes); services, tokens and the pipe keep `Ui` / `UI_`; app-specific components keep `app-`. Extracted from EINV; consumed by EINV and ATLAS (CHARIS_TOURISM). MIT. Peer deps: Angular 19.2+ (common, core, forms, router, platform-browser) and RxJS; Angular Material/CDK and `qrcode-generator` come with the package.
 
+## Documentation
+
+- **`docs/index.html`**: one self-contained page with every component, each functionality as a code snippet with its live output, and the API tables (inputs, outputs, methods, content slots). Download it and open it in a browser; GitHub shows only its source.
+- **A `README.md` in every component folder**: what the component does, its features, the snippets and the API. Index:
+
+<!-- docs:start -->
+| Entry | Components |
+|---|---|
+| Buttons | [Button](projects/ui-components/buttons/src/button/README.md) · [Icon button](projects/ui-components/buttons/src/icon-button/README.md) · [Button group](projects/ui-components/buttons/src/button-group/README.md) · [Menu](projects/ui-components/buttons/src/menu/README.md) · [Menu item](projects/ui-components/buttons/src/menu/menu-item/README.md) · [Button content](projects/ui-components/buttons/src/button/button-content/README.md) |
+| Display | [Icon](projects/ui-components/display/src/icon/README.md) · [Status chip](projects/ui-components/display/src/status-chip/README.md) · [Stat tile](projects/ui-components/display/src/stat-tile/README.md) · [Display date](projects/ui-components/display/src/display-date/README.md) · [QR code](projects/ui-components/display/src/qr-code/README.md) · [Avatar](projects/ui-components/display/src/avatar/README.md) · [Image](projects/ui-components/display/src/image/README.md) · [Carousel](projects/ui-components/display/src/carousel/README.md) · [Hint](projects/ui-components/display/src/hint/README.md) · [Inactive value](projects/ui-components/display/src/inactive-value/README.md) |
+| Feedback | [Confirm dialog](projects/ui-components/feedback/src/confirm-dialog/README.md) · [Notifications](projects/ui-components/feedback/src/notification/README.md) · [Loading overlay](projects/ui-components/feedback/src/loading-overlay/README.md) · [Spinner](projects/ui-components/feedback/src/spinner/README.md) · [Progress bar](projects/ui-components/feedback/src/progress-bar/README.md) |
+| Grid | [Grid](projects/ui-components/grid/src/grid/README.md) · [Grid column](projects/ui-components/grid/src/grid-column/README.md) · [Pager](projects/ui-components/grid/src/pager/README.md) · [Grid export](projects/ui-components/grid/src/grid-export/README.md) · [Bulk delete / restore](projects/ui-components/grid/src/bulk-delete-restore/README.md) |
+| Inputs | [Text input](projects/ui-components/inputs/src/text-input/README.md) · [Textarea input](projects/ui-components/inputs/src/textarea-input/README.md) · [Select](projects/ui-components/inputs/src/select/README.md) · [Multi-select](projects/ui-components/inputs/src/multi-select/README.md) · [Year select](projects/ui-components/inputs/src/year-select/README.md) · [Date input](projects/ui-components/inputs/src/date-input/README.md) · [Password field](projects/ui-components/inputs/src/password-field/README.md) · [Checkbox](projects/ui-components/inputs/src/checkbox/README.md) · [Toggle](projects/ui-components/inputs/src/toggle/README.md) · [Radio group](projects/ui-components/inputs/src/radio-group/README.md) · [Segmented](projects/ui-components/inputs/src/segmented/README.md) · [Color swatches](projects/ui-components/inputs/src/color-swatches/README.md) · [File button](projects/ui-components/inputs/src/file-button/README.md) · [HTML editor](projects/ui-components/inputs/src/html-editor/README.md) |
+| Layout | [Page header](projects/ui-components/layout/src/page-header/README.md) · [Breadcrumb](projects/ui-components/layout/src/breadcrumb/README.md) · [Collapsible panel](projects/ui-components/layout/src/collapsible-panel/README.md) · [Side drawer](projects/ui-components/layout/src/side-drawer/README.md) · [Side panel](projects/ui-components/layout/src/side-panel/README.md) · [Nav list](projects/ui-components/layout/src/nav-list/README.md) · [Nav item](projects/ui-components/layout/src/nav-list/nav-item/README.md) · [Nav group](projects/ui-components/layout/src/nav-list/nav-group/README.md) · [Tabs](projects/ui-components/layout/src/tabs/README.md) · [Tab](projects/ui-components/layout/src/tabs/tab/README.md) · [Divider](projects/ui-components/layout/src/divider/README.md) · [Section title](projects/ui-components/layout/src/section-title/README.md) · [App header](projects/ui-components/layout/src/app-header/README.md) · [App footer](projects/ui-components/layout/src/app-footer/README.md) · [Wizard](projects/ui-components/layout/src/wizard/README.md) · [Menu hub](projects/ui-components/layout/src/menu-hub/README.md) · [Server down](projects/ui-components/layout/src/server-down/README.md) |
+| Calendar | [Calendar](projects/ui-components/calendar/src/calendar/README.md) |
+| Core | [Theme service](projects/ui-components/src/lib/theme/README.md) · [Pipes and helpers](projects/ui-components/src/lib/README.md) |
+<!-- docs:end -->
+
+Both are generated from the sources (JSDoc, `input()` / `output()` declarations, `<ng-content>` slots) and the snippets in `docs/pages.ts`. After changing a component, regenerate them before committing:
+
+```bash
+npm run docs      # builds the library, then docs/index.html, the component READMEs and the index above
+```
+
+A new component gets its page by adding one entry to `docs/pages.ts`.
+
 ## Entry points
 
 Import from the entry point that owns the symbol — each is its own bundle file, so an app only downloads what a route actually uses (a single flat entry pulled the whole library into the initial bundle):

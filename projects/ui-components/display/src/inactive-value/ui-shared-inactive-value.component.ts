@@ -14,16 +14,8 @@ import { UiTranslatePipe } from '@borassoft/ui-components';
   standalone: true,
   imports: [MatTooltipModule, UiTranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (inactive()) {
-      <s class="ui-shared-inactive-value__label">{{ label() }}</s>
-      <span class="ui-shared-inactive-mark" [matTooltip]="'common.inactiveHint' | uiTranslate">{{ 'common.inactive' | uiTranslate }}</span>
-    } @else {
-      <span class="ui-shared-inactive-value__label">{{ label() }}</span>
-    }
-  `,
-  // The label shrinks with an ellipsis; the mark never does, so a narrow grid column still shows it whole.
-  styles: `:host { display: flex; align-items: center; gap: 0.4rem; min-width: 0; max-width: 100%; } .ui-shared-inactive-value__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ui-shared-inactive-mark { flex: 0 0 auto; }`,
+  templateUrl: './ui-shared-inactive-value.component.html',
+  styleUrl: './ui-shared-inactive-value.component.scss',
 })
 export class UiSharedInactiveValueComponent {
   label = input<string | null | undefined>('');

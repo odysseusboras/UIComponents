@@ -17,7 +17,8 @@ import { UiSharedSelectComponent } from '../select/ui-shared-select.component';
   standalone: true,
   imports: [UiSharedSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<ui-shared-select [control]="control()" [labelKey]="labelKey()" [options]="years()" [nullable]="nullable()" [hintKey]="hintKey()" inputMode="numeric" />`,
+  templateUrl: './ui-shared-year-select.component.html',
+  styleUrl: './ui-shared-year-select.component.scss',
   host: { class: 'ui-shared-year-select' },
 })
 export class UiSharedYearSelectComponent implements OnInit {

@@ -4,7 +4,8 @@
   "scripts": {
     "build": "ng-packagr -p projects/ui-components/ng-package.json -c projects/ui-components/tsconfig.lib.json",
     "pack": "npm run build && npm pack ./dist/ui-components --pack-destination ./packages",
-    "check": "npm run build && node tools/check.mjs"
+    "check": "npm run build && node tools/check.mjs",
+    "docs": "npm run build && node docs/build.mjs"
   },
   "devDependencies": {
     "@angular/animations": "~19.2.0",

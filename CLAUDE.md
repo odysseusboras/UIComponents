@@ -35,6 +35,7 @@ projects/ui-components/
   layout/src/                       app-header, app-footer, page-header, collapsible-panel, side-drawer, side-panel (+ head slot), divider, tabs (+ tab), nav-list (+ nav-item, nav-group: label or collapsible), wizard, section-title (a group's title over a hairline), menu-hub (a nav group's landing cards from route data; no titleKey = cards only), server-down (+ `withUiHealthGuard`, `UiHealthService`, `UI_HEALTH_URL`)
 tools/migrate-to-ui-shared.py       3.x → 4.x consumer migration (selectors, classes, filters, option types, imports)
 tools/check-grid-filters.ts         runtime check of inputs-as-grid-filters (npm run check)
+docs/                               `npm run docs`: docs/index.html (every component, live output per snippet, API) + a README.md per component folder; a new component gets a page in docs/pages.ts
 packages/                           built tarballs (committed)
 dist/                               ng-packagr output (ignored)
 ```

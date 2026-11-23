@@ -1,0 +1,8 @@
+@use '../../../src/lib/styles/host' as ui;
+
+@include ui.host(flex);
+:host { align-items: center; gap: 0.4rem; }
+
+// The label shrinks with an ellipsis; the mark never does, so a narrow grid column still shows it whole.
+.ui-shared-inactive-value__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-shared-inactive-mark { flex: 0 0 auto; }
