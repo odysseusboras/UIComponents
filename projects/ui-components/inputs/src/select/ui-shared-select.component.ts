@@ -118,7 +118,7 @@ export class UiSharedSelectComponent<T = string> implements OnChanges, OnInit, D
   protected filteredOut(o: SelectOption<T> | null): boolean {
     const q = foldText(this.query().trim());
     if (!q) return false;
-    const text = o ? this.label(o) : this.translate(this.nullLabelKey);
+    const text = o ? `${this.label(o)} ${o.description ?? ''}` : this.translate(this.nullLabelKey);
     return !foldText(text).includes(q) && !(o && foldText(String(o.value)).includes(q));
   }
   protected onQuery(text: string): void {

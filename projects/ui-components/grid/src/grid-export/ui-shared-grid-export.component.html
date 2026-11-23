@@ -1,0 +1,5 @@
+<ui-shared-menu align="end">
+  <ui-shared-button slot="trigger" icon="download" iconEnd="arrow_drop_down" labelKey="export.button" loadingKey="export.running" [loading]="busy()" />
+  <ui-shared-menu-item icon="table_view" labelKey="export.excel" (click)="run('xlsx')" />
+  <ui-shared-menu-item icon="description" labelKey="export.csv" (click)="run('csv')" />
+</ui-shared-menu>

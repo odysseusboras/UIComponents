@@ -1,4 +1,6 @@
-<ui-shared-page-header [titleKey]="data.titleKey" [ledeKey]="ledeKey" />
+@if (data.titleKey) {
+  <ui-shared-page-header [titleKey]="data.titleKey" [ledeKey]="ledeKey" />
+}
 
 <div class="ui-shared-menu-hub__grid">
   @for (c of cards(); track c.link) {

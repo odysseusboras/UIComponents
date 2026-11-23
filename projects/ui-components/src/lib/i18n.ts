@@ -75,6 +75,19 @@ export const UI_DEFAULT_TEXTS: Readonly<Record<string, string>> = {
   'serverDown.checking': 'Checking…',
   'serverDown.retryIn': 'Next try in {seconds} s',
   'serverDown.retryNow': 'Try now',
+  'common.active': 'Active',
+  'common.deleted': 'Deleted',
+  'common.delete': 'Delete',
+  'common.restore': 'Restore',
+  'common.bulk.deleteTitle': 'Delete selected',
+  'common.bulk.deleteConfirm': '{n} records will be deleted. They can be restored later. Continue?',
+  'common.bulk.deletedOk': '{n} records deleted.',
+  'common.bulk.restoredOk': '{n} records restored.',
+  'export.button': 'Export',
+  'export.running': 'Exporting…',
+  'export.excel': 'Excel (.xlsx)',
+  'export.csv': 'CSV (.csv)',
+  'export.failed': 'The export failed.',
 };
 
 /**

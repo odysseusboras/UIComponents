@@ -6,3 +6,6 @@ export * from './src/pager/ui-shared-pager.component';
 export * from './src/odata/soft-delete';
 export * from './src/grid/ui-empty.directive';
 export * from './src/grid/ui-grid-advanced.directive';
+export * from './src/grid-export/ui-grid-export.service';
+export * from './src/grid-export/ui-shared-grid-export.component';
+export * from './src/bulk-delete-restore/ui-shared-bulk-delete-restore.component';

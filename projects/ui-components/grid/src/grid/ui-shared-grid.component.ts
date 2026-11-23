@@ -39,6 +39,7 @@ import { UiSharedCollapsiblePanelComponent } from '@borassoft/ui-components/layo
  *     app.coreGrid.<storageKey>.view     ->  { page, pageSize, filters: unknown[], sortField, sortDir, clause }
  *     app.coreGrid.<storageKey>.settings ->  { hidden: string[], pagerTop: boolean }
  *   (hidden columns + "pager above the table", picked in the header gear menu).
+ *     app.coreGrid.<storageKey>.defaultHidden -> string[]  (the `defaultHidden` keys already applied once)
  *
  * Sort: clicking a sortable header label cycles none -> asc -> desc -> none.
  * Sort or page-size changes reset to page 1.
@@ -98,6 +99,13 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
    * "Invoices" so the documents grid updates when a background submit completes.
    */
   refreshKey = input<string | undefined>(undefined);
+
+  /**
+   * Columns the grid starts with hidden; the user shows them from the gear menu. Each key is hidden once: a column the
+   * user then shows stays shown, and a key added later is hidden for users who already have settings. «Reset» puts
+   * these back instead of showing every column.
+   */
+  defaultHidden = input<readonly string[]>([]);
 
   /** Min / max column width in px when the user drags the resize handle. */
   protected readonly minColWidth = 60;
@@ -178,8 +186,8 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
   /** Pager rendered above the table (as well as below) so paging needs no scroll. */
   protected pagerTop = signal(false);
 
-  /** Rendered columns: the user's order minus the hidden ones (the last visible column can't be hidden). */
-  protected visibleColumns = computed<UiSharedGridColumnComponent[]>(() => {
+  /** Rendered columns: the user's order minus the hidden ones (the last visible column can't be hidden). Public: an export repeats what the user sees. */
+  readonly visibleColumns = computed<UiSharedGridColumnComponent[]>(() => {
     const hidden = new Set(this.hidden());
     const shown = this.orderedColumns().filter(c => !hidden.has(c.key()));
     return shown.length ? shown : this.orderedColumns().slice(0, 1);
@@ -219,6 +227,9 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
   /** Every fetch goes through here so a newer request cancels the in-flight one
    *  (switchMap) — a slow earlier page can never overwrite a later one. */
   private queries$ = new Subject<PageQuery>();
+  private _lastQuery = signal<PageQuery | null>(null);
+  /** The request behind the rows on screen (filter, sort, page): an export repeats it over every row. */
+  readonly lastQuery = this._lastQuery.asReadonly();
 
   constructor() {
     this.queries$.pipe(
@@ -468,6 +479,7 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
   private widthsKey(k: string): string { return `app.coreGrid.${k}.widths`; }
   private orderKey(k: string): string  { return `app.coreGrid.${k}.order`; }
   private viewKey(k: string): string   { return `app.coreGrid.${k}.view`; }
+  private defaultHiddenKey(k: string): string { return `app.coreGrid.${k}.defaultHidden`; }
 
   /** The view the user is looking at — written on every fetch, with the clause that fetch used. */
   private persistView(clause: string | undefined): void {
@@ -545,7 +557,7 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
 
   private restoreLayout(): void {
     const k = this.storageKey();
-    if (!k) return;
+    if (!k) { this.hidden.set([...this.defaultHidden()]); return; }
     const settings = uiStorage.getJson(this.settingsKey(k)) as { hidden?: unknown; pagerTop?: unknown } | null;
     if (settings && typeof settings === 'object') {
       if (Array.isArray(settings.hidden) && settings.hidden.every(x => typeof x === 'string')) this.hidden.set(settings.hidden);
@@ -562,6 +574,15 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
     }
     const order = uiStorage.getJson(this.orderKey(k));
     if (Array.isArray(order) && order.every(x => typeof x === 'string')) this.order.set(order);
+
+    const stored = uiStorage.getJson(this.defaultHiddenKey(k));
+    const applied = new Set(Array.isArray(stored) ? stored.filter((x): x is string => typeof x === 'string') : []);
+    const fresh = this.defaultHidden().filter(key => !applied.has(key));
+    if (fresh.length) {
+      this.hidden.update(h => [...new Set([...h, ...fresh])]);
+      this.persistSettings();
+    }
+    uiStorage.setJson(this.defaultHiddenKey(k), [...new Set([...applied, ...this.defaultHidden()])]);
   }
 
   private persistLayout(): void {
@@ -593,7 +614,7 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
   protected resetLayout(): void {
     this.widths.set({});
     this.order.set(null);
-    this.hidden.set([]);
+    this.hidden.set([...this.defaultHidden()]);
     this.pagerTop.set(false);
     const k = this.storageKey();
     if (k) {
@@ -601,6 +622,8 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
       uiStorage.remove(this.orderKey(k));
       uiStorage.remove(this.viewKey(k));
       uiStorage.remove(this.settingsKey(k));
+      // The applied-defaults record stays, so the defaults must be stored again or the next load would show them.
+      if (this.defaultHidden().length) this.persistSettings();
     }
   }
 
@@ -608,7 +631,9 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
   protected hasLayoutChanges = computed<boolean>(() => {
     const w = this.widths();
     const o = this.order();
-    return Object.keys(w).length > 0 || (o !== null && o.length > 0) || this.hidden().length > 0 || this.pagerTop();
+    const defaults = new Set(this.defaultHidden());
+    const hiddenChanged = this.hidden().length !== defaults.size || this.hidden().some(h => !defaults.has(h));
+    return Object.keys(w).length > 0 || (o !== null && o.length > 0) || hiddenChanged || this.pagerTop();
   });
 
   private fetchFirstPage(): void {
@@ -625,13 +650,15 @@ export class UiSharedGridComponent<T> implements OnInit, AfterContentInit, OnDes
     this.persistView(filter);
     this.loading.set(true);
     this.selected.set([]);
-    this.queries$.next({
+    const query: PageQuery = {
       page: this.page(),
       pageSize: this.pageSize(),
       sortField: this.sortField() ?? undefined,
       sortDir: this.sortDir() ?? undefined,
       filter,
-    });
+    };
+    this._lastQuery.set(query);
+    this.queries$.next(query);
   }
 }
 

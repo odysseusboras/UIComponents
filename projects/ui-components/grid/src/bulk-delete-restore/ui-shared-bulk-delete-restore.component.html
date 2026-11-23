@@ -1,0 +1,6 @@
+@if (toRestore().length) {
+  <ui-shared-button icon="settings_backup_restore" [label]="label('common.restore', toRestore().length)" (click)="restore()" />
+}
+@if (toDelete().length) {
+  <ui-shared-button variant="danger" icon="block" [label]="label('common.delete', toDelete().length)" (click)="remove()" />
+}

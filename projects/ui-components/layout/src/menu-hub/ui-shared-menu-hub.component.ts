@@ -16,9 +16,12 @@ export interface UiMenuHubCard {
   adminOnly?: boolean;
 }
 
-/** Route `data` of a landing page: the cards mirror the shell's nav group; the lede defaults to `<titleKey>.lede`. */
+/**
+ * Route `data` of a landing page: the cards mirror the shell's nav group; the lede defaults to `<titleKey>.lede`.
+ * No `titleKey` = cards only, for a hub that sits inside a page that already has its header (e.g. under tabs).
+ */
 export interface UiMenuHubData {
-  titleKey: string;
+  titleKey?: string;
   ledeKey?: string;
   cards: UiMenuHubCard[];
 }
@@ -30,8 +33,8 @@ export const UI_MENU_HUB_IS_ADMIN = new InjectionToken<() => boolean>('UI_MENU_H
 export const UI_MENU_HUB_FEATURES = new InjectionToken<(route: ActivatedRouteSnapshot) => Observable<Record<string, boolean> | null>>('UI_MENU_HUB_FEATURES');
 
 /**
- * Landing page of a nav group: a page header and one card per menu entry, configured entirely from the route's
- * `data` (`UiMenuHubData`).
+ * Landing page of a nav group: a page header (when the route gives a title) and one card per menu entry, configured
+ * entirely from the route's `data` (`UiMenuHubData`).
  */
 @Component({
   selector: 'ui-shared-menu-hub',

@@ -16,6 +16,7 @@
         <mat-option [value]="o.value" [class.ui-shared-select__option--inactive]="o.inactive"
                     [class.ui-shared-select__option--hidden]="filteredOut(o)" [disabled]="filteredOut(o)">
           {{ o | uiOptionText }}@if (o.inactive) { <span class="ui-shared-inactive-mark">{{ 'common.inactive' | uiTranslate }}</span> }
+          @if (o.description) { <span class="ui-shared-select__description">{{ o.description }}</span> }
         </mat-option>
       } @empty {
         @if (emptyHintKey) {
@@ -56,6 +57,7 @@
       @for (o of filtered(); track o.value) {
         <mat-option [value]="o.value" [class.ui-shared-select__option--inactive]="o.inactive">
           {{ o | uiOptionText }}@if (o.inactive) { <span class="ui-shared-inactive-mark">{{ 'common.inactive' | uiTranslate }}</span> }
+          @if (o.description) { <span class="ui-shared-select__description">{{ o.description }}</span> }
         </mat-option>
       } @empty {
         @if (emptyHintKey) {

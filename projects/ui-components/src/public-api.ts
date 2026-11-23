@@ -11,3 +11,4 @@ export * from './lib/forms/dates';
 export * from './lib/forms/validators';
 export * from './lib/files';
 export * from './lib/money';
+export * from './lib/http';

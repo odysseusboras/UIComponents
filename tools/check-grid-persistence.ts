@@ -97,4 +97,38 @@ queries = []; results = [];
 step = () => results.push(`cleared=${queries[0]?.sortField ?? 'none'}`);
 await render();
 assert.deepEqual(results, ['cleared=none']);
+
+// defaultHidden: hidden on the first visit, shown for good once the user shows it, back again after «Reset».
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [UiSharedGridComponent, UiSharedGridColumnComponent],
+  template: `
+    <ui-shared-grid [source]="source" storageKey="dh" [defaultHidden]="['b']">
+      <ui-shared-grid-column key="a" labelKey="x.a"><ng-template #cell let-r>{{ r.name }}</ng-template></ui-shared-grid-column>
+      <ui-shared-grid-column key="b" labelKey="x.b"><ng-template #cell let-r>{{ r.name }}</ng-template></ui-shared-grid-column>
+    </ui-shared-grid>`,
+})
+class Hidden {
+  source = { get: (q: PageQuery) => { queries.push(q); return of({ items: [{ name: 'a' }], total: 1 }); } };
+  @ViewChild(UiSharedGridComponent) grid!: any;
+  ngAfterViewInit() { setTimeout(() => hiddenStep(this.grid)); }
+}
+let hiddenStep: (g: any) => void = () => {};
+const renderHidden = () => renderApplication(
+  (context: any) => (bootstrapApplication as any)(Hidden, { providers: [provideNoopAnimations(), provideServerRendering()] }, context),
+  { document: '<app-root></app-root>' },
+);
+const shown = (g: any) => g.visibleColumns().map((c: any) => c.key()).join(',');
+queries = []; results = [];
+hiddenStep = g => {
+  results.push(`first=${shown(g)}`, `lastQuery=${g.lastQuery() === queries[0]}`);
+  g.toggleColumn(g.columns()[1], true);
+};
+await renderHidden();
+hiddenStep = g => { results.push(`kept=${shown(g)}`); g.resetLayout(); };
+await renderHidden();
+hiddenStep = g => results.push(`reset=${shown(g)}`);
+await renderHidden();
+assert.deepEqual(results, ['first=a', 'lastQuery=true', 'kept=a,b', 'reset=a']);
 console.log('grid persistence ok');
