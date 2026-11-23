@@ -26,13 +26,13 @@ Each entry: `<entry>/public-api.ts` + `<entry>/src/<component>/ui-shared-<compon
 
 ```
 projects/ui-components/
-  src/lib/                          primary entry: i18n.ts, storage.ts (uiStorage, storedChoice), pointer-drag.ts, forms/ (firstError, SelectOption, uiOptionText, dates → provideUiDates), filters/grid-filter.ts (UI_GRID_FILTER, GridFilterState, odataString, andClauses), theme/ (UiThemeService), styles/ (_host, _tokens, _theme, _material)
+  src/lib/                          primary entry: money.ts (`uiMoney` pipe), files.ts (`isAcceptableImage`), forms/validators.ts (`emailListValidator`), i18n.ts, storage.ts (uiStorage, storedChoice), pointer-drag.ts, forms/ (firstError, SelectOption, uiOptionText, dates → provideUiDates), filters/grid-filter.ts (UI_GRID_FILTER, GridFilterState, odataString, andClauses), theme/ (UiThemeService), styles/ (_host, _tokens, _theme, _material)
   buttons/src/                      button (+ button-content), icon-button, button-group, menu (+ menu-item)
   display/src/                      icon, hint (the one explanation: `iconOnly` = the "i" at the end of a field (matIconSuffix) or after a checkbox / toggle / radio / segmented label with the text as tooltip; with text = icon + one ellipsised line and the whole text on hover; tone danger = a wrapping red error), status-chip (+ tones), stat-tile, display-date, qr-code, avatar
   feedback/src/                     confirm-dialog (+ service), loading-overlay (+ service), notification/, spinner, progress-bar
   grid/src/                         grid/ (+ ui-grid-advanced.directive: the «advanced search» filter group), grid-column/, pager/, odata/ (source, fetch, soft-delete)
   inputs/src/                       select (the one dropdown: a list with a search box like multi-select; `freeText` makes it an editable field), multi-select, text-input, textarea-input, date-input, password-field, checkbox, toggle, radio-group, segmented, file-button, html-editor
-  layout/src/                       app-header, app-footer, page-header, collapsible-panel, side-drawer, side-panel (+ head slot), divider, tabs (+ tab), nav-list (+ nav-item, nav-group: label or collapsible)
+  layout/src/                       app-header, app-footer, page-header, collapsible-panel, side-drawer, side-panel (+ head slot), divider, tabs (+ tab), nav-list (+ nav-item, nav-group: label or collapsible), wizard, section-title (a group's title over a hairline), menu-hub (a nav group's landing cards from route data), server-down (+ `withUiHealthGuard`, `UiHealthService`, `UI_HEALTH_URL`)
 tools/migrate-to-ui-shared.py       3.x → 4.x consumer migration (selectors, classes, filters, option types, imports)
 tools/check-grid-filters.ts         runtime check of inputs-as-grid-filters (npm run check)
 packages/                           built tarballs (committed)
