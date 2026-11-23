@@ -1,0 +1,8 @@
+@use '../../../src/lib/styles/host' as ui;
+
+@include ui.host(block);
+
+.ui-shared-menu-hub__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ui-shared-menu-hub__card { position: relative; display: block; cursor: pointer; }
+.ui-shared-menu-hub__icon { display: inline-flex; align-items: center; justify-content: center; }
+.ui-shared-menu-hub__arrow { position: absolute; }

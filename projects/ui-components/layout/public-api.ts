@@ -13,3 +13,7 @@ export * from './src/breadcrumb/ui-shared-breadcrumb.component';
 export * from './src/app-header/ui-shared-app-header.component';
 export * from './src/app-footer/ui-shared-app-footer.component';
 export * from './src/wizard/ui-shared-wizard.component';
+export * from './src/section-title/ui-shared-section-title.component';
+export * from './src/menu-hub/ui-shared-menu-hub.component';
+export * from './src/server-down/ui-health';
+export * from './src/server-down/ui-shared-server-down.component';

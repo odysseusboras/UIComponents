@@ -69,6 +69,12 @@ export const UI_DEFAULT_TEXTS: Readonly<Record<string, string>> = {
   'form.errors.matDatepickerParse': 'Enter a valid date.',
   'form.errors.matDatepickerMin': 'Date is too early.',
   'form.errors.matDatepickerMax': 'Date is too late.',
+  'common.euro': '€',
+  'serverDown.title': 'We cannot reach the server',
+  'serverDown.message': 'The service is not answering right now. We will try again on our own; you can also try now.',
+  'serverDown.checking': 'Checking…',
+  'serverDown.retryIn': 'Next try in {seconds} s',
+  'serverDown.retryNow': 'Try now',
 };
 
 /**

@@ -1,0 +1,27 @@
+<div class="ui-shared-server-down__card">
+  <div class="ui-shared-server-down__art" aria-hidden="true">
+    <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+      <path class="ui-shared-server-down__cloud" d="M42 86h76a24 24 0 0 0 3-47.8A34 34 0 0 0 56 30.5 26 26 0 0 0 42 86z"/>
+      <g class="ui-shared-server-down__pulse">
+        <circle cx="80" cy="62" r="4"/>
+        <path d="M40 62h24l6-14 10 28 8-20 6 6h26"/>
+      </g>
+    </svg>
+    <span class="ui-shared-server-down__badge"><ui-shared-icon name="cloud_off" /></span>
+  </div>
+
+  <h1 class="ui-shared-server-down__title">{{ 'serverDown.title' | uiTranslate }}</h1>
+  <p class="ui-shared-server-down__lede">{{ 'serverDown.message' | uiTranslate }}</p>
+
+  <div class="ui-shared-server-down__status">
+    @if (checking()) {
+      <ui-shared-spinner [size]="16" />
+      <span>{{ 'serverDown.checking' | uiTranslate }}</span>
+    } @else {
+      <span class="ui-shared-server-down__ring" [style.--progress]="progress()"></span>
+      <span>{{ retryIn() }}</span>
+    }
+  </div>
+
+  <ui-shared-button variant="primary" [disabled]="checking()" (click)="retry()" size="lg" icon="refresh" labelKey="serverDown.retryNow" />
+</div>
