@@ -733,7 +733,7 @@ provideUiBreadcrumbs([
 <ui-shared-app-footer>
   <span slot="start">© 2026 Borassoft</span>
   <ng-container slot="links"><a href="#app-footer">Terms</a><a href="#app-footer">Privacy</a></ng-container>
-  <span slot="end">v2.1.1</span>
+  <span slot="end">v1.0.0</span>
 </ui-shared-app-footer>` },
   ] },
   { id: 'wizard', title: 'Wizard', entry: 'layout', file: 'layout/src/wizard/ui-shared-wizard.component.ts', demos: [
@@ -750,6 +750,18 @@ provideUiBreadcrumbs([
 <p class="docs-out">{{ last() }}</p>`, ts: `
 steps: WizardStep[] = [{ key: 'details', labelKey: … }, { key: 'people', … }, { key: 'review', … }];
 step = signal('details');  done = signal<string[]>([]);` },
+  ] },
+  { id: 'tour', title: 'Tour', entry: 'layout', file: 'layout/src/tour/ui-shared-tour.component.ts', demos: [
+    { t: 'Lit element, card with Skip / Back / Next; a step whose target is missing is left out', html: `
+<ui-shared-button variant="primary" icon="tour" label="Start the tour" (click)="tourOpen.set(true)" />
+<ui-shared-tour [steps]="tourSteps" [(open)]="tourOpen" />`, ts: `
+tourOpen = signal(false);
+tourSteps: UiTourStep[] = [
+  { titleKey: 'demo.tour.welcome', textKey: 'demo.tour.welcomeText' },              // no target: centred
+  { target: '#docs-nav', titleKey: 'demo.tour.menu', textKey: 'demo.tour.menuText' },
+  { target: '#not-on-this-page', titleKey: 'demo.tour.menu', textKey: 'demo.tour.menuText' },  // skipped
+  { target: '#docs-search', titleKey: 'demo.tour.search', textKey: 'demo.tour.searchText' },
+];` },
   ] },
   { id: 'menu-hub', title: 'Menu hub', entry: 'layout', file: 'layout/src/menu-hub/ui-shared-menu-hub.component.ts', demos: [
     { t: 'Landing cards from route data', html: `<ui-shared-menu-hub />`, ts: `

@@ -1,0 +1,15 @@
+@use '../../../src/lib/styles/host' as ui;
+
+@include ui.host(contents);
+
+.ui-shared-tour__blocker { position: fixed; inset: 0; z-index: var(--ui-z-tour, 1500); }
+.ui-shared-tour__spot { position: fixed; z-index: var(--ui-z-tour, 1500); pointer-events: none; }
+.ui-shared-tour__card {
+  position: fixed;
+  z-index: var(--ui-z-tour, 1500);
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+.ui-shared-tour__card--centred { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.ui-shared-tour__footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }

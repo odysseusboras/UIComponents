@@ -20,6 +20,23 @@ Shared, generic Angular Material UI (`ui-shared-*` selectors, `UiShared*Componen
 
 13. **Navigation chrome is declarative, app-side data.** The breadcrumb trail comes from the tree an app registers with `provideUiBreadcrumbs` (`layout/src/breadcrumb/ui-breadcrumbs.ts`) and is rendered by `<ui-shared-page-header>` on every page; a page never places `<ui-shared-breadcrumb>` itself and the library never knows an app's routes. New navigation aids (a section switcher, a "next / previous" pair …) follow the same shape: data from the app through a `provideUi*` token, rendering in the one shared place.
 
+14. **A component is not done until it is documented in three places.** Its behaviour is described in the class JSDoc; it gets a page in `docs/pages.ts` (one snippet per functionality); `npm run docs` then writes (a) the `README.md` in its folder (what it does, features, API), (b) its section in `docs/index.html` and (c) its link in the root README index. By hand: its selector, class and the inputs worth knowing go in the root README's "What's in it" table. `npm run check` fails when any of the three is missing (`tools/check-docs.mjs`).
+15. **Every version has its release notes.** `RELEASE_NOTES.md`, newest first: `## <version> (YYYY-MM-DD)` with Breaking / Added / Changed / Fixed, written for the consumer apps' developers. The bump and the entry are part of the change itself, before `npm run pack`: major = anything exported, a selector, an input, a text key or a token renamed or removed; minor = something new; patch = a fix. Numbering restarted at 1.0.0 on 2026-11-25. `npm run check` fails when the current version has no entry.
+
+## Agents
+
+These rules bind everyone who works in this folder, person or agent, whatever the tool. `AGENTS.md` sends every non-Claude tool here.
+
+| Subagent (`.claude/agents/`) | When | Does |
+|---|---|---|
+| `reuse-scout` | first, before any code | rules 8, 9, 11: maps what exists, decides reuse / extend / new, gives the smallest design; writes no code |
+| `docs-writer` | after the code | rule 14: JSDoc, `docs/pages.ts` page, `npm run docs`, root README row |
+| `component-reviewer` | after the docs | rules 4-6, 8-10, 12-14: file trio, structure-only SCSS, no duplication, docs present; reports, never edits |
+| `version-tracker` | after the review passes | rule 15: what changed since the last release, the version, the `RELEASE_NOTES.md` entry |
+| `release-verifier` | last | rules 1-3: `npm run pack`, then both consumers install and build |
+
+Order of a change: `reuse-scout` -> code -> `docs-writer` -> `component-reviewer` -> `version-tracker` -> `npm run check` -> `release-verifier`. Where `/ponytail` and `/graphify` are not installed, do what rule 11 says they are for by hand.
+
 ## Layout
 
 Each entry: `<entry>/public-api.ts` + `<entry>/src/<component>/ui-shared-<component>.component.{ts,html,scss}`. A new component follows the same shape.
@@ -32,9 +49,13 @@ projects/ui-components/
   feedback/src/                     confirm-dialog (+ service), loading-overlay (+ service), notification/, spinner, progress-bar
   grid/src/                         grid/ (+ ui-grid-advanced.directive: the «advanced search» filter group; `defaultHidden`), grid-column/, pager/, odata/ (source, fetch, soft-delete), grid-export/ (UiGridExportService), bulk-delete-restore/
   inputs/src/                       select (the one dropdown: a list with a search box like multi-select; `freeText` makes it an editable field), multi-select, text-input, textarea-input, date-input, password-field, checkbox, toggle, radio-group, segmented, file-button, html-editor
-  layout/src/                       app-header, app-footer, page-header, collapsible-panel, side-drawer, side-panel (+ head slot), divider, tabs (+ tab), nav-list (+ nav-item, nav-group: label or collapsible), wizard, section-title (a group's title over a hairline), menu-hub (a nav group's landing cards from route data; no titleKey = cards only), server-down (+ `withUiHealthGuard`, `UiHealthService`, `UI_HEALTH_URL`)
+  layout/src/                       app-header, app-footer, page-header, collapsible-panel, side-drawer, side-panel (+ head slot), divider, tabs (+ tab), nav-list (+ nav-item, nav-group: label or collapsible), wizard, tour (first-visit guide: lit element + Skip / Back / Next card; steps with a missing target are left out), section-title (a group's title over a hairline), menu-hub (a nav group's landing cards from route data; no titleKey = cards only), server-down (+ `withUiHealthGuard`, `UiHealthService`, `UI_HEALTH_URL`)
 tools/migrate-to-ui-shared.py       3.x → 4.x consumer migration (selectors, classes, filters, option types, imports)
 tools/check-grid-filters.ts         runtime check of inputs-as-grid-filters (npm run check)
+tools/check-docs.mjs               file trio, docs in three places, release notes for the current version (npm run check)
+RELEASE_NOTES.md                    what changed in every version (rule 15)
+.claude/agents/                     subagents: reuse-scout, docs-writer, component-reviewer, version-tracker, release-verifier
+AGENTS.md                           pointer to this file for other tools
 docs/                               `npm run docs`: docs/index.html (every component, live output per snippet, API) + a README.md per component folder; a new component gets a page in docs/pages.ts
 packages/                           built tarballs (committed)
 dist/                               ng-packagr output (ignored)
@@ -45,7 +66,7 @@ dist/                               ng-packagr output (ignored)
 ```powershell
 cd D:\WORK\OBO\UIComponents
 npm install
-# bump projects\ui-components\package.json "version"
+# version-tracker: bump projects\ui-components\package.json "version" + RELEASE_NOTES.md entry
 npm run pack      # -> packages\borassoft-ui-components-<version>.tgz
 ```
 

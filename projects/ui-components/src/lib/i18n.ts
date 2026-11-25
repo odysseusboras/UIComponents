@@ -37,6 +37,7 @@ export const UI_DEFAULT_TEXTS: Readonly<Record<string, string>> = {
   'wizard.back': 'Back',
   'wizard.next': 'Next',
   'wizard.finish': 'Finish',
+  'tour.skip': 'Skip tour',
   'common.inactive': 'Inactive',
   'common.inactiveHint': 'This value is no longer offered; the record keeps it.',
   'common.back': 'Back',

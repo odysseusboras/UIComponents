@@ -24,5 +24,8 @@ export const DOCS_TEXTS: Record<string, string> = {
   'demo.stats': 'This month', 'demo.statsLede': 'Click the header to collapse; the choice is remembered.', 'demo.submit': 'Submit',
   'demo.tabs.info': 'Info', 'demo.theme': 'Light / dark', 'demo.unit': 'Unit', 'demo.unitHint': 'How the report groups the entries.',
   'demo.upload': 'Upload logo', 'demo.uploadMany': 'Attach files', 'demo.warning': 'Warning',
+  'demo.tour.welcome': 'Welcome', 'demo.tour.welcomeText': 'A short walk through this page. You can skip it at any step.',
+  'demo.tour.menu': 'The components', 'demo.tour.menuText': 'Every component has a page with live examples.',
+  'demo.tour.search': 'Search', 'demo.tour.searchText': 'Type a name to narrow the list.',
   'demo.wizard.details': 'Details', 'demo.wizard.people': 'Regions', 'demo.wizard.review': 'Review', 'demo.year': 'Year',
 };

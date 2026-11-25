@@ -18,7 +18,7 @@ Slim application footer: `[slot=start]` (copyright / owner), `[slot=links]` (ter
 <ui-shared-app-footer>
   <span slot="start">© 2026 Borassoft</span>
   <ng-container slot="links"><a href="#app-footer">Terms</a><a href="#app-footer">Privacy</a></ng-container>
-  <span slot="end">v2.1.1</span>
+  <span slot="end">v1.0.0</span>
 </ui-shared-app-footer>
 ```
 

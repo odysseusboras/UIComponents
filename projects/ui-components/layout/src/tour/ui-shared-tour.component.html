@@ -1,0 +1,25 @@
+@if (step(); as s) {
+  <div class="ui-shared-tour__blocker"></div>
+  <div class="ui-shared-tour__spot" [style]="spotStyle()" aria-hidden="true"></div>
+  <div class="ui-shared-tour__card" [class.ui-shared-tour__card--centred]="!box()" [style]="cardStyle()"
+       role="dialog" aria-modal="true" [attr.aria-labelledby]="titleId" cdkTrapFocus [cdkTrapFocusAutoCapture]="true">
+    <h2 class="ui-shared-tour__title" [id]="titleId">{{ s.titleKey | uiTranslate }}</h2>
+    <p class="ui-shared-tour__text" aria-live="polite">{{ s.textKey | uiTranslate }}</p>
+    <div class="ui-shared-tour__footer">
+      <span class="ui-shared-tour__count">{{ index() + 1 }} / {{ shown().length }}</span>
+      <ui-shared-button-group>
+        @if (!isLast()) {
+          <ui-shared-button variant="text" size="sm" [labelKey]="skipKey()" (click)="close()" />
+        }
+        @if (index() > 0) {
+          <ui-shared-button size="sm" icon="arrow_back" [labelKey]="backKey()" (click)="go(-1)" />
+        }
+        @if (isLast()) {
+          <ui-shared-button variant="primary" size="sm" icon="check" [labelKey]="finishKey()" (click)="close()" />
+        } @else {
+          <ui-shared-button variant="primary" size="sm" iconEnd="arrow_forward" [labelKey]="nextKey()" (click)="go(1)" />
+        }
+      </ui-shared-button-group>
+    </div>
+  </div>
+}

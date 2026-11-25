@@ -8,7 +8,7 @@ import { activeTone } from '@borassoft/ui-components/display';
 import { OdataSource, PageQuery, SOFT_DELETE_STATUS_OPTIONS, softDeleteClauseBuilder } from '@borassoft/ui-components/grid';
 import { UiConfirmService, UiLoadingService, UiNotificationService } from '@borassoft/ui-components/feedback';
 import { UiCalendarEvent } from '@borassoft/ui-components/calendar';
-import { WizardStep } from '@borassoft/ui-components/layout';
+import { UiTourStep, WizardStep } from '@borassoft/ui-components/layout';
 
 export interface Person { id: string; name: string; email: string; country: string; role: string; joined: string; isDeleted: boolean }
 
@@ -149,6 +149,14 @@ export class Ctx {
     { key: 'people', labelKey: 'demo.wizard.people' },
     { key: 'review', labelKey: 'demo.wizard.review' },
   ];
+  tourOpen = signal(false);
+  tourSteps: UiTourStep[] = [
+    { titleKey: 'demo.tour.welcome', textKey: 'demo.tour.welcomeText' },
+    { target: '#docs-nav', titleKey: 'demo.tour.menu', textKey: 'demo.tour.menuText' },
+    { target: '#not-on-this-page', titleKey: 'demo.tour.menu', textKey: 'demo.tour.menuText' },
+    { target: '#docs-search', titleKey: 'demo.tour.search', textKey: 'demo.tour.searchText' },
+  ];
+
   step = signal('details');
   done = signal<string[]>([]);
   go(by: number): void {

@@ -22,7 +22,7 @@ $components:
   ui-shared-checkbox, ui-shared-toggle, ui-shared-radio-group, ui-shared-segmented, ui-shared-file-button, ui-shared-html-editor, ui-shared-color-swatches,
   ui-shared-calendar,
   ui-shared-divider, ui-shared-breadcrumb, ui-shared-page-header, ui-shared-collapsible-panel, ui-shared-side-drawer, ui-shared-side-panel,
-  ui-shared-tabs, ui-shared-nav-list, ui-shared-nav-item, ui-shared-nav-group, ui-shared-app-header, ui-shared-app-footer, ui-shared-avatar, ui-shared-image, ui-shared-inactive-value, ui-shared-wizard, ui-shared-hint, ui-shared-section-title, ui-shared-menu-hub, ui-shared-server-down, ui-shared-grid-export, ui-shared-bulk-delete-restore;
+  ui-shared-tabs, ui-shared-nav-list, ui-shared-nav-item, ui-shared-nav-group, ui-shared-app-header, ui-shared-app-footer, ui-shared-avatar, ui-shared-image, ui-shared-inactive-value, ui-shared-wizard, ui-shared-tour, ui-shared-hint, ui-shared-section-title, ui-shared-menu-hub, ui-shared-server-down, ui-shared-grid-export, ui-shared-bulk-delete-restore;
 
 // Tokens on the root (Material overlays, forms) and again on each component,
 // so an app can also theme one subtree.
@@ -1048,6 +1048,20 @@ a.ui-shared-wizard__step-inner:hover { background: var(--ui-hover); color: var(-
 .ui-shared-wizard__step--done .ui-shared-wizard__n { background: var(--ui-accent-soft); border-color: transparent; color: var(--ui-accent); }
 .ui-shared-wizard__body { padding: 1.5rem 0; }
 .ui-shared-wizard__footer { padding-top: 1rem; border-top: var(--ui-hairline) solid var(--ui-line); }
+
+// ---- ui-shared-tour: everything dims but the lit element (one big shadow around its box); the card is a small dialog.
+.ui-shared-tour__spot { border-radius: var(--ui-radius); box-shadow: 0 0 0 2px var(--ui-accent), 0 0 0 200vmax var(--ui-backdrop); }
+.ui-shared-tour__card {
+  padding: 1.25rem;
+  background: var(--ui-surface);
+  border: var(--ui-hairline) solid var(--ui-line);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-xl);
+}
+.ui-shared-tour__title { margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; color: var(--ui-text); }
+.ui-shared-tour__text { margin: 0 0 1.1rem; font-size: 0.925rem; line-height: 1.5; color: var(--ui-text-base); }
+.ui-shared-tour__footer { gap: 0.75rem; }
+.ui-shared-tour__count { font-size: 0.8rem; color: var(--ui-text-muted); }
 
 // ---- ui-shared-tabs: flat strip, hairline under the labels, body owns its own inset.
 .ui-shared-tabs .mat-mdc-tab-header, .ui-shared-tabs.mat-mdc-tab-nav-bar { border-bottom: var(--ui-hairline) solid var(--ui-line); }
