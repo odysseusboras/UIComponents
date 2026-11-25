@@ -1050,7 +1050,8 @@ a.ui-shared-wizard__step-inner:hover { background: var(--ui-hover); color: var(-
 .ui-shared-wizard__footer { padding-top: 1rem; border-top: var(--ui-hairline) solid var(--ui-line); }
 
 // ---- ui-shared-tour: everything dims but the lit element (one big shadow around its box); the card is a small dialog.
-.ui-shared-tour__spot { border-radius: var(--ui-radius); box-shadow: 0 0 0 2px var(--ui-accent), 0 0 0 200vmax var(--ui-backdrop); }
+// Darker than a dialog's backdrop: the lit element has to stand out on a dark theme too.
+.ui-shared-tour__spot { border-radius: var(--ui-radius); box-shadow: 0 0 0 2px var(--ui-accent), 0 0 0 200vmax var(--ui-tour-backdrop, rgba(0, 0, 0, 0.6)); }
 .ui-shared-tour__card {
   padding: 1.25rem;
   background: var(--ui-surface);
@@ -1086,6 +1087,13 @@ a.ui-shared-wizard__step-inner:hover { background: var(--ui-hover); color: var(-
   .ui-shared-button-content { min-width: 0; max-width: 100%; }
   &:hover { background: var(--ui-hover); }
   &:focus-visible { outline: var(--ui-focus-width) solid var(--ui-accent); outline-offset: -2px; }
+}
+// An action, not a route: the <button> wears the link's look.
+button.ui-shared-nav-item { border: 0; background: transparent; font-family: inherit; text-align: start; }
+.ui-shared-nav-item--danger {
+  color: var(--ui-danger);
+  .ui-shared-button-content__icon { color: var(--ui-danger); }
+  &:hover { background: var(--ui-danger-soft); }
 }
 .ui-shared-nav-item--active {
   background: var(--ui-accent-soft);

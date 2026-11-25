@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@an
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { UiSharedButtonContentComponent } from '@borassoft/ui-components/buttons';
 
-/** One routed entry of <ui-shared-nav-list>: icon + label, highlighted while its route is active. */
+/**
+ * One entry of <ui-shared-nav-list>: icon + label. With a `link` it is a route, highlighted while active. Without
+ * one it is an action the host handles on `(click)` (sign out); `danger` paints it red.
+ */
 @Component({
   selector: 'ui-shared-nav-item',
   standalone: true,
@@ -12,9 +15,10 @@ import { UiSharedButtonContentComponent } from '@borassoft/ui-components/buttons
   styleUrl: './ui-shared-nav-item.component.scss',
 })
 export class UiSharedNavItemComponent {
-  link = input.required<string | any[]>();
+  link = input<string | any[] | null>(null);
   icon = input<string>('');
   labelKey = input.required<string>();
   /** Highlight only on an exact route match (for the index route). */
   exact = input(false, { transform: booleanAttribute });
+  danger = input(false, { transform: booleanAttribute });
 }

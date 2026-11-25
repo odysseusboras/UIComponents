@@ -2,6 +2,28 @@
 
 Newest first. One entry per packed version, written for the developers of the consumer apps (EINV, ATLAS). Rules: `CLAUDE.md` rule 15; the `version-tracker` subagent writes the entry.
 
+## 1.1.0 (2026-11-25)
+
+### Added
+
+- `<ui-shared-nav-item>`: `link` is now optional. Without it the entry is an action the app handles on `(click)` (a sign-out at the end of the side menu). New input `danger` paints the entry red.
+
+### Upgrading
+
+- Point the app's `package.json` at `packages/borassoft-ui-components-1.1.0.tgz` and run `npm install`. Nothing to change in the app.
+
+## 1.0.1 (2026-11-25)
+
+### Fixed
+
+- `<ui-shared-tour>`: the lit box now follows its element frame by frame. Before, it was measured once per step, so it sat on the wrong place when the menu scrolled by itself, when an image above the menu loaded late or when the page scrolled smoothly.
+- `<ui-shared-tour>`: the lit box and the card land on the right place in an app that zooms its root (`html { zoom: 0.8 }`, as EINV does). Before, they drifted towards the top-left and came out smaller than the element.
+- `<ui-shared-tour>`: the dimming is darker (`--ui-tour-backdrop`, default `rgba(0, 0, 0, 0.6)`), so the lit element stands out on a dark theme too.
+
+### Upgrading
+
+- Point the app's `package.json` at `packages/borassoft-ui-components-1.0.1.tgz` and run `npm install`. Nothing to change in the app.
+
 ## 1.0.0 (2026-11-25)
 
 Version numbering restarts here. The earlier internal numbers (up to 2.2.0, the last packed tarball) are retired; from now on every version has an entry in this file.

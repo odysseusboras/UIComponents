@@ -11,7 +11,7 @@ export const DOCS_TEXTS: Record<string, string> = {
   'demo.favourite': 'Favourite', 'demo.hintKey': 'A hint through a translation key.', 'demo.identity': 'Identity',
   'demo.importing': 'Importing…', 'demo.joinedFrom': 'Joined from', 'demo.mark': 'Mark', 'demo.name': 'Name',
   'demo.nameHint': 'As it appears on the invoices.',
-  'demo.nav.admin': 'Admin', 'demo.nav.adminExact': 'Admin (exact)', 'demo.nav.companies': 'Companies', 'demo.nav.countries': 'Countries',
+  'demo.nav.signOut': 'Sign out', 'demo.nav.admin': 'Admin', 'demo.nav.adminExact': 'Admin (exact)', 'demo.nav.companies': 'Companies', 'demo.nav.countries': 'Countries',
   'demo.nav.home': 'Home', 'demo.nav.lists': 'Lists', 'demo.nav.lists.lede': 'The lookup lists the forms offer.',
   'demo.nav.regions': 'Regions', 'demo.nav.reports': 'Reports', 'demo.nav.roles': 'Roles', 'demo.nav.users': 'Users',
   'demo.countriesText': 'Countries offered in addresses.', 'demo.regionsText': 'Regions and their prefectures.', 'demo.rolesText': 'Who may do what.',

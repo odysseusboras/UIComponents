@@ -2,3 +2,4 @@
 
 @include ui.host(block);
 .ui-shared-nav-item { display: flex; align-items: center; min-width: 0; }
+button.ui-shared-nav-item { width: 100%; cursor: pointer; }

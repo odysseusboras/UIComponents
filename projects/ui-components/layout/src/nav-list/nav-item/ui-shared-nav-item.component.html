@@ -1,3 +1,9 @@
-<a class="ui-shared-nav-item" [routerLink]="link()" routerLinkActive="ui-shared-nav-item--active" [routerLinkActiveOptions]="{ exact: exact() }">
-  <ui-shared-button-content [icon]="icon()" [labelKey]="labelKey()" />
-</a>
+@if (link(); as to) {
+  <a class="ui-shared-nav-item" [class.ui-shared-nav-item--danger]="danger()" [routerLink]="to" routerLinkActive="ui-shared-nav-item--active" [routerLinkActiveOptions]="{ exact: exact() }">
+    <ui-shared-button-content [icon]="icon()" [labelKey]="labelKey()" />
+  </a>
+} @else {
+  <button type="button" class="ui-shared-nav-item" [class.ui-shared-nav-item--danger]="danger()">
+    <ui-shared-button-content [icon]="icon()" [labelKey]="labelKey()" />
+  </button>
+}

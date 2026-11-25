@@ -666,6 +666,14 @@ provideUiBreadcrumbs([
     <ui-shared-nav-item link="/admin" icon="shield" labelKey="demo.nav.adminExact" exact />
   </ui-shared-nav-list>
 </div>` },
+    { t: 'An action instead of a route (no link), in red', html: `
+<div style="max-width: 260px">
+  <ui-shared-nav-list>
+    <ui-shared-nav-item link="/admin" icon="shield" labelKey="demo.nav.admin" />
+    <ui-shared-nav-item danger icon="logout" labelKey="demo.nav.signOut" (click)="log('sign out')" />
+  </ui-shared-nav-list>
+</div>
+<p class="docs-out">{{ last() }}</p>` },
   ] },
   { id: 'nav-group', title: 'Nav group', entry: 'layout', file: 'layout/src/nav-list/nav-group/ui-shared-nav-group.component.ts', demos: [
     { t: 'Label or collapsible section', html: `

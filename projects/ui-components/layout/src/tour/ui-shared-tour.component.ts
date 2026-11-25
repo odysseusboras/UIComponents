@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, NgZone, afterNextRender, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
 import { A11yModule } from '@angular/cdk/a11y';
 import { UiTranslatePipe } from '@borassoft/ui-components';
 import { UiSharedButtonComponent, UiSharedButtonGroupComponent } from '@borassoft/ui-components/buttons';
@@ -30,11 +30,7 @@ const CARD_WIDTH = 340;
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ui-shared-tour.component.html',
   styleUrl: './ui-shared-tour.component.scss',
-  host: {
-    '(document:keydown.escape)': 'close()',
-    '(window:resize)': 'measure()',
-    '(window:scroll)': 'measure()',
-  },
+  host: { '(document:keydown.escape)': 'close()' },
 })
 export class UiSharedTourComponent {
   steps = input.required<UiTourStep[]>();
@@ -51,6 +47,8 @@ export class UiSharedTourComponent {
   protected readonly isLast = computed(() => this.index() === this.shown().length - 1);
   /** The lit element's box in the viewport; null for a centred step. */
   protected readonly box = signal<Box | null>(null);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly zoom = signal(1);
   protected readonly titleId = `ui-shared-tour-${Math.random().toString(36).slice(2)}`;
 
   protected readonly spotStyle = computed(() => {
@@ -67,7 +65,7 @@ export class UiSharedTourComponent {
   protected readonly cardStyle = computed<Record<string, string>>(() => {
     const b = this.box();
     if (!b) return {};
-    const vw = window.innerWidth, vh = window.innerHeight;
+    const vw = window.innerWidth / this.zoom(), vh = window.innerHeight / this.zoom();
     const width = Math.min(CARD_WIDTH, vw - 2 * GAP);
     const upperHalf = b.top + b.height / 2 < vh / 2;
     const beside = (side: Record<string, string>) => ({
@@ -84,6 +82,7 @@ export class UiSharedTourComponent {
 
   constructor() {
     const injector = inject(Injector);
+    const zone = inject(NgZone);
     effect(() => {
       if (!this.open()) { untracked(() => this.shown.set([])); return; }
       const steps = this.steps();
@@ -94,19 +93,33 @@ export class UiSharedTourComponent {
         if (!this.shown().length) this.open.set(false);
       }, { injector });
     });
-    effect(() => {
+    // The lit box follows its element frame by frame while a step shows: a menu that scrolls on its own, an image
+    // above it that loads late, a resize or a smooth scroll all move the element after the step has opened.
+    effect(onCleanup => {
       const target = this.step()?.target;
-      untracked(() => {
-        if (target) document.querySelector(target)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        this.measure();
-      });
+      if (target) document.querySelector(target)?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      let frame = 0;
+      const follow = () => {
+        this.measure(target);
+        frame = requestAnimationFrame(follow);
+      };
+      // Outside the zone: a frame loop inside it would run the app's change detection sixty times a second.
+      zone.runOutsideAngular(() => untracked(follow));
+      onCleanup(() => cancelAnimationFrame(frame));
     });
   }
 
-  protected measure(): void {
-    const target = this.step()?.target;
+  private measure(target: string | undefined): void {
     const r = target ? document.querySelector(target)?.getBoundingClientRect() : null;
-    this.box.set(r ? { top: r.top, left: r.left, width: r.width, height: r.height } : null);
+    // An app may zoom its root (`html { zoom: 0.8 }`): the browser measures in screen pixels, but a `top` / `left`
+    // written inside the zoomed page is scaled again, so every measure is brought back to the page's own pixels.
+    // Read on the parent: the host itself has no box (display: contents) and always answers 1.
+    const z = (this.host.nativeElement.parentElement as (HTMLElement & { currentCSSZoom?: number }) | null)?.currentCSSZoom || 1;
+    if (z !== this.zoom()) this.zoom.set(z);
+    const next = r ? { top: r.top / z, left: r.left / z, width: r.width / z, height: r.height / z } : null;
+    const now = this.box();
+    const same = now && next ? now.top === next.top && now.left === next.left && now.width === next.width && now.height === next.height : now === next;
+    if (!same) this.box.set(next);
   }
 
   protected go(delta: number): void {
