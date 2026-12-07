@@ -12,3 +12,4 @@ export * from './src/html-editor/ui-shared-html-editor.component';
 export * from './src/color-swatches/ui-shared-color-swatches.component';
 export * from './src/multi-select/ui-shared-multi-select.component';
 export * from './src/year-select/ui-shared-year-select.component';
+export * from './src/period-picker/ui-shared-period-picker.component';

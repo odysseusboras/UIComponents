@@ -2,6 +2,28 @@
 
 Newest first. One entry per packed version, written for the developers of the consumer apps (EINV, ATLAS). Rules: `CLAUDE.md` rule 15; the `version-tracker` subagent writes the entry.
 
+## 1.3.0 (2026-12-07)
+
+### Added
+
+- `<ui-shared-period-picker>` (`@borassoft/ui-components/inputs`, `UiSharedPeriodPickerComponent`): the year + period picker of a page header, moved out of EINV (overview, income and expense book). Inputs `storagePrefix` (required) and `years`; two-way `[(span)]` and `[(year)]`. The choices are remembered under `<storagePrefix>.span` / `<storagePrefix>.year`.
+- Helpers in the primary entry: `UiPeriodSpan`, `UI_PERIOD_SPANS`, `UI_THIS_YEAR`, `uiStoredPeriod(prefix)`, `uiYearlessSpan(span)`, `uiPeriodRange(span, year)` (local-midnight ISO bounds, `all` = `{}`).
+- Text keys `core.period.label`, `core.period.yearLabel`, `core.period.today`, `core.period.month`, `core.period.year`, `core.period.q1` to `core.period.q4`, `core.period.all` (English defaults; translate them in the app).
+
+### Upgrading
+
+- Point the app's `package.json` at `packages/borassoft-ui-components-1.3.0.tgz` and run `npm install`. Nothing changes for an app that does not use the picker. EINV: replace `<app-period-picker>` and `shared/period-range.ts` with the library ones and add the `core.period.*` texts in Greek.
+
+## 1.2.0 (2026-11-26)
+
+### Changed
+
+- `withUiHealthGuard`: leaving the server-down page now loads the wanted page afresh (a full page load) instead of routing to it. What an app reads once at start (settings, branding, the signed-in user) failed while the server was unreachable, so the app came back with a shell that was never set up: in EINV it showed signed out. The reload also covers the browser's Back button on that page. An app loses the state it kept in memory across the outage; nothing else changes.
+
+### Upgrading
+
+- Point the app's `package.json` at `packages/borassoft-ui-components-1.2.0.tgz` and run `npm install`. The server-down route must be inside the routes passed to `withUiHealthGuard` (it is in EINV; check it in ATLAS). An app that reloaded by hand after an outage (EINV's `reloadAfterServerDown`) deletes that code. A test that leaves the server-down route now reloads the test page.
+
 ## 1.1.0 (2026-11-25)
 
 ### Added

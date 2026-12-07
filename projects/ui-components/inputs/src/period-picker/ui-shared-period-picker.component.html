@@ -1,0 +1,4 @@
+<ui-shared-segmented class="ui-shared-period-picker__years" [options]="yearOptions()" [value]="year()" (valueChange)="year.set($event)"
+                     [storageKey]="storagePrefix() + '.year'" [disabled]="yearDisabled()" ariaLabelKey="core.period.yearLabel" />
+<ui-shared-segmented [options]="spanOptions" [value]="span()" (valueChange)="span.set($event)"
+                     [storageKey]="storagePrefix() + '.span'" ariaLabelKey="core.period.label" />

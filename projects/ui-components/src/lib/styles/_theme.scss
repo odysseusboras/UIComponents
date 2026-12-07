@@ -19,7 +19,7 @@ $components:
   ui-shared-confirm-dialog, ui-shared-loading-overlay, ui-shared-progress-bar, ui-shared-spinner,
   ui-shared-grid, ui-shared-pager,
   ui-shared-select, ui-shared-multi-select, ui-shared-text-input, ui-shared-textarea-input, ui-shared-date-input, ui-shared-password-field,
-  ui-shared-checkbox, ui-shared-toggle, ui-shared-radio-group, ui-shared-segmented, ui-shared-file-button, ui-shared-html-editor, ui-shared-color-swatches,
+  ui-shared-checkbox, ui-shared-toggle, ui-shared-radio-group, ui-shared-segmented, ui-shared-period-picker, ui-shared-file-button, ui-shared-html-editor, ui-shared-color-swatches,
   ui-shared-calendar,
   ui-shared-divider, ui-shared-breadcrumb, ui-shared-page-header, ui-shared-collapsible-panel, ui-shared-side-drawer, ui-shared-side-panel,
   ui-shared-tabs, ui-shared-nav-list, ui-shared-nav-item, ui-shared-nav-group, ui-shared-app-header, ui-shared-app-footer, ui-shared-avatar, ui-shared-image, ui-shared-inactive-value, ui-shared-wizard, ui-shared-tour, ui-shared-hint, ui-shared-section-title, ui-shared-menu-hub, ui-shared-server-down, ui-shared-grid-export, ui-shared-bulk-delete-restore;
@@ -615,6 +615,9 @@ code, kbd, samp { font-family: inherit; font-size: inherit; }
 }
 .ui-shared-radio-group { gap: 0.25rem 1rem; }
 .ui-shared-radio-group__label { color: var(--ui-text-muted); font-size: var(--ui-font-size-sm); }
+
+// Period picker: the year row and the span row, a small gap between them.
+ui-shared-period-picker { gap: 0.6rem; }
 
 // Segmented: one bordered row with the corners of a form field, no inner
 // dividers, and the picked option tinted with the accent.

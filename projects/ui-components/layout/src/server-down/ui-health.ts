@@ -1,5 +1,6 @@
+import { Location } from '@angular/common';
 import { Injectable, InjectionToken, inject } from '@angular/core';
-import { CanActivateFn, Routes, createUrlTreeFromSnapshot } from '@angular/router';
+import { CanActivateFn, CanDeactivateFn, Routes, createUrlTreeFromSnapshot } from '@angular/router';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 
@@ -34,18 +35,36 @@ export class UiHealthService {
 }
 
 /**
- * Every navigation first asks the backend if it is up; when it isn't, the user lands on the server-down page and is
- * sent back once it recovers. The redirect tree is built from the snapshot: this guard also runs for the initial
+ * Every navigation first asks the backend if it is up; when it isn't, the user lands on the server-down page and the
+ * wanted page is loaded afresh once it recovers. The redirect tree is built from the snapshot: this guard also runs for the initial
  * navigation, while the Router itself is still being constructed.
  */
 export const uiHealthGuard: CanActivateFn = (route, state) => inject(UiHealthService).check().pipe(
   map(ok => ok || createUrlTreeFromSnapshot(route.root, ['/', UI_SERVER_DOWN_PATH], { returnUrl: state.url })),
 );
 
-/** Attaches the guard to a route tree: parents guard their children, leaves guard themselves. */
+/**
+ * Leaving the server-down page loads the wanted page afresh instead of routing to it. What an app reads once at start
+ * (its initializers: settings, branding, the signed-in user) failed while the server was unreachable, so routing on
+ * would show a shell that was never set up. A fresh load runs the start-up against a live server.
+ * With hash location the new URL differs only in its fragment, which the browser does not load: reload explicitly.
+ * A URL that starts with two slashes would be read as another host (`returnUrl=///other.site`): one slash is kept.
+ */
+const uiReloadAfterServerDown: CanDeactivateFn<unknown> = (_component, _current, _currentState, next) => {
+  const url = inject(Location).prepareExternalUrl(next.url).replace(/^\/{2,}/, '/');
+  location.assign(url);
+  if (url.startsWith('#')) location.reload();
+  return false;
+};
+
+/**
+ * Attaches the guard to a route tree: parents guard their children, leaves guard themselves. The server-down route
+ * is not guarded; leaving it loads the wanted page afresh (a full page load), so it must be one of these routes.
+ */
 export function withUiHealthGuard(routes: Routes): Routes {
   return routes.map(r => {
-    if (r.path === UI_SERVER_DOWN_PATH || r.redirectTo !== undefined) return r;
+    if (r.path === UI_SERVER_DOWN_PATH) return { ...r, canDeactivate: [uiReloadAfterServerDown, ...(r.canDeactivate ?? [])] };
+    if (r.redirectTo !== undefined) return r;
     if (r.children) return { ...r, canActivateChild: [uiHealthGuard, ...(r.canActivateChild ?? [])], children: withUiHealthGuard(r.children) };
     return { ...r, canActivate: [uiHealthGuard, ...(r.canActivate ?? [])] };
   });

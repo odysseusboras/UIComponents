@@ -512,6 +512,14 @@ regions: SelectOption[] = [
 <ui-shared-year-select [control]="form.controls.year" labelKey="demo.year" />
 <ui-shared-year-select [control]="form.controls.year" labelKey="demo.year" [range]="2" nullable />` },
   ] },
+  { id: 'period-picker', title: 'Period picker', entry: 'inputs', file: 'inputs/src/period-picker/ui-shared-period-picker.component.ts', demos: [
+    { t: 'Year and span, remembered in the browser', html: `
+<ui-shared-period-picker storagePrefix="demo.period" [years]="[2024, 2025]" [(span)]="periodSpan" [(year)]="periodYear" />
+<p class="docs-out">{{ periodSpan() }} {{ periodYear() }}: {{ periodRange() | json }}</p>`,
+      ts: `periodSpan = signal(uiStoredPeriod('demo.period').span);
+periodYear = signal(uiStoredPeriod('demo.period').year);
+periodRange = computed(() => uiPeriodRange(this.periodSpan(), this.periodYear()));` },
+  ] },
   { id: 'date-input', title: 'Date input', entry: 'inputs', file: 'inputs/src/date-input/ui-shared-date-input.component.ts', demos: [
     { t: 'Day-first picker with min / max', html: `
 <ui-shared-date-input [control]="form.controls.birthday" labelKey="demo.birthday" [min]="minDate" [max]="today" hintText="dd/MM/yyyy" />`,

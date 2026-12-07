@@ -1,9 +1,9 @@
 // The data every demo template binds to. Each demo is a component that extends Ctx with the demo's
 // snippet as its template, so the code on the page is exactly what renders.
-import { Directive, inject, signal } from '@angular/core';
+import { Directive, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Observable, of } from 'rxjs';
-import { SelectOption, UiThemeService, emailListValidator, firstError, matchingFields, passwordStrength, strongPassword } from '@borassoft/ui-components';
+import { SelectOption, UiThemeService, uiPeriodRange, uiStoredPeriod, emailListValidator, firstError, matchingFields, passwordStrength, strongPassword } from '@borassoft/ui-components';
 import { activeTone } from '@borassoft/ui-components/display';
 import { OdataSource, PageQuery, SOFT_DELETE_STATUS_OPTIONS, softDeleteClauseBuilder } from '@borassoft/ui-components/grid';
 import { UiConfirmService, UiLoadingService, UiNotificationService } from '@borassoft/ui-components/feedback';
@@ -142,6 +142,9 @@ export class Ctx {
   tab = signal(0);
   drawerOpen = signal(false);
   year = signal('2026');
+  periodSpan = signal(uiStoredPeriod('demo.period').span);
+  periodYear = signal(uiStoredPeriod('demo.period').year);
+  periodRange = computed(() => uiPeriodRange(this.periodSpan(), this.periodYear()));
   years: SelectOption[] = [{ value: '2024', label: '2024' }, { value: '2025', label: '2025' }, { value: '2026', label: '2026' }];
 
   steps: WizardStep[] = [

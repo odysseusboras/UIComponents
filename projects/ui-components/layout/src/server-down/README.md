@@ -6,7 +6,7 @@ Import: `import { UiSharedServerDownComponent } from '@borassoft/ui-components/l
 
 ## What it does
 
-The page `withUiHealthGuard` opens while the backend is unreachable: retries every 30 s (or on demand), then returns to the wanted route.
+The page `withUiHealthGuard` opens while the backend is unreachable: retries every 30 s (or on demand), then loads the wanted route afresh (a full page load, so the app's start-up runs against the live server).
 
 ## Features
 
