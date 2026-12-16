@@ -1,4 +1,5 @@
-import { InjectionToken, Pipe, PipeTransform, inject } from '@angular/core';
+﻿import { InjectionToken, Pipe, PipeTransform, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { EMPTY, Observable } from 'rxjs';
 
 /** English fallback for every key the library renders; used when the app provides no translator. */
@@ -32,7 +33,7 @@ export const UI_DEFAULT_TEXTS: Readonly<Record<string, string>> = {
   'pager.pageSize': 'Per page',
   'pager.of': 'of',
   'pager.label': 'Pagination',
-  'common.none': '—',
+  'common.none': '-',
   'wizard.steps': 'Steps',
   'wizard.back': 'Back',
   'wizard.next': 'Next',
@@ -137,6 +138,43 @@ export const UI_DATE_FORMAT = new InjectionToken<string>('UI_DATE_FORMAT', {
   providedIn: 'root',
   factory: () => 'dd/MM/yyyy, HH:mm',
 });
+
+/**
+ * The one month label: `<ui-shared-display-date mode="month">` and any period heading.
+ * A month is a PERIOD, not a point in time, so it is the one thing beside a timestamp this
+ * library renders from a date; `UI_DATE_FORMAT` stays the only way to show the date itself.
+ */
+export const UI_MONTH_FORMAT = new InjectionToken<string>('UI_MONTH_FORMAT', {
+  providedIn: 'root',
+  factory: () => 'LLLL yyyy',
+});
+
+/** The bare month NAME, for a period cell or a picker that carries its year elsewhere. */
+export const UI_MONTH_NAME_FORMAT = new InjectionToken<string>('UI_MONTH_NAME_FORMAT', {
+  providedIn: 'root',
+  factory: () => 'LLLL',
+});
+
+/** The SHORT month name, for a chart axis, where the full one does not fit. */
+export const UI_MONTH_SHORT_FORMAT = new InjectionToken<string>('UI_MONTH_SHORT_FORMAT', {
+  providedIn: 'root',
+  factory: () => 'LLL',
+});
+
+/**
+ * Formats a date the way this library does, for the places a COMPONENT cannot go: a chart axis
+ * label, a tooltip string, an export cell. Same code path as `<ui-shared-display-date>`, so a
+ * string built here and a date rendered there can never drift apart. Null when the value cannot
+ * be parsed, so the caller decides what an empty cell looks like.
+ *
+ * Prefer the component in a template; reach for this only from TypeScript that must produce text.
+ */
+export function uiFormatDate(
+  value: Date | string | number | null | undefined, locale: string, format: string): string | null {
+  if (value === null || value === undefined || value === '') return null;
+  // DatePipe throws on text it cannot parse; a bad value is empty, never a broken page.
+  try { return new DatePipe(locale).transform(value, format); } catch { return null; }
+}
 
 @Pipe({ name: 'uiTranslate', standalone: true, pure: false })
 export class UiTranslatePipe implements PipeTransform {

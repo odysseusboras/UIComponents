@@ -1,4 +1,4 @@
-<ng-template #body>
+﻿<ng-template #body>
   <div class="ui-shared-stat-tile__icon" [attr.data-tone]="tone() || null"><mat-icon>{{ icon() }}</mat-icon></div>
   <div class="ui-shared-stat-tile__body">
     <div class="ui-shared-stat-tile__label">{{ label() }}</div>
@@ -8,7 +8,7 @@
       } @else if (value() !== null && value() !== undefined && value() !== '') {
         {{ value() }}
       } @else {
-        <span class="ui-shared-stat-tile__empty">—</span>
+        <span class="ui-shared-stat-tile__empty">-</span>
       }
     </div>
     @if (!loading()) {

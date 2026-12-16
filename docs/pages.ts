@@ -1,4 +1,4 @@
-// The docs catalogue: one page per component, one snippet per functionality. `html` is the demo's template
+﻿// The docs catalogue: one page per component, one snippet per functionality. `html` is the demo's template
 // (rendered live and shown verbatim); `ts` is the component code the snippet relies on, shown under it.
 import { Provider } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -195,6 +195,9 @@ activeTone = activeTone;   // isDeleted → 'bad', otherwise 'ok'` },
 <p><ui-shared-display-date [value]="null" /></p>
 <p><ui-shared-display-date [value]="null" empty="never" /></p>
 <p><ui-shared-display-date value="not a date" empty="n/a" /></p>` },
+    { t: 'The month a date falls in', html: `
+<p><ui-shared-display-date [value]="today" mode="month" /></p>
+<p><ui-shared-display-date value="2026-03-25T09:30:00Z" mode="month" /></p>` },
     { t: 'App-wide format from UI_DATE_FORMAT', html: `<ui-shared-display-date [value]="today" />`,
       ts: `providers: [{ provide: UI_DATE_FORMAT, useValue: 'EEEE d MMMM y' }]`, providers: [{ provide: UI_DATE_FORMAT, useValue: 'EEEE d MMMM y' }] },
   ] },

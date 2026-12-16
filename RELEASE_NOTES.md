@@ -1,6 +1,18 @@
-# Release notes
+﻿# Release notes
 
 Newest first. One entry per packed version, written for the developers of the consumer apps (EINV, ATLAS). Rules: `CLAUDE.md` rule 15; the `version-tracker` subagent writes the entry.
+
+## 1.4.0 (2026-12-16)
+
+### Added
+
+- `<ui-shared-display-date mode="month">` renders the PERIOD a date falls in ("November 2026") from the new `UI_MONTH_FORMAT` token (default `LLLL yyyy`). A month is a period, not a point in time, so it is the one other thing this component renders; `mode="date"` is still accepted and still renders the full timestamp, because there is deliberately no date-without-time format.
+- `uiFormatDate(value, locale, format)` in the primary entry: the same code path the component uses, for the places a component cannot go (a chart axis label, a tooltip string, an export cell), so text built in TypeScript and dates rendered in a template cannot drift apart. Returns null for a value it cannot parse.
+- `UI_MONTH_NAME_FORMAT` (default `LLLL`) and `UI_MONTH_SHORT_FORMAT` (default `LLL`): the bare month name and its short form, for a period cell and for a chart axis where the full name does not fit. Together with `UI_MONTH_FORMAT` these are the only month labels an app renders, so no app writes a date format of its own.
+
+### Changed
+
+- The empty rendering of `<ui-shared-display-date>` and `<ui-shared-stat-tile>`, and the `common.none` default text, are a plain hyphen instead of an em dash: the consumer apps forbid that character in anything a user reads, and these three were rendering it from inside the library.
 
 ## 1.3.0 (2026-12-07)
 
